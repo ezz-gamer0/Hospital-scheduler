@@ -6,16 +6,18 @@
 using namespace std;
 
 struct Patient {
-    int id;
+    int id; //patient ID
     string name;
     int age;
     string phone;
+    string NationalID; //Used string to lower the memory cost
 };
 
 struct Doctor {
     int id;
     string name;
     string specialty;
+    bool isAvailable; //check the availability of the doctor
 };
 
 struct Appointment {
@@ -28,7 +30,7 @@ struct Appointment {
 // For Member 3: Emergency Min-Heap
 struct EmergencyCase {
     int patientId;
-    int severity;     // 1 = Critical (highest priority), 5 = Minor
+    int severity;     // criticality level from 5 (least severe) to 1 (most severe)
     int arrivalOrder; // Auto-incrementing counter to break ties fairly
 };
 
