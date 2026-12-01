@@ -8,16 +8,16 @@ struct Patient {
     std::string name;
     int age;
     std::string phone;
-    std::string NationalID; //Used string to lower the memory cost
+    std::string nationalID; //used to preserver leading zeros in the ID
     std::string bloodType;
-    std::string Allergies;
+    std::string allergies;
 };
 
 struct Doctor {
     int id;
     std::string name;
     std::string specialty;
-    bool isAvailable; //check the availability of the doctor
+    bool isAvailable = true; //check the availability of the doctor
     int shiftStart; //24-hour format, e.g., 900 = 09:00, 1430 = 14:30
     int shiftEnd;   //24-hour format, e.g., 900 = 09:00, 1430 = 14:30
     std::string roomNumber;
@@ -33,6 +33,7 @@ struct Appointment {
     int appointmentId;
     int patientId;
     int doctorId;
+    int date; // YYYYMMDD format, e.g., 20230915 = September 15, 2023
     int timeSlot; // 24-hour format, e.g., 900 = 09:00, 1430 = 14:30 (easy for BST comparison)
     AppointmentStatus status = SCHEDULED;
 };
@@ -51,7 +52,7 @@ struct EmergencyCase {
     int patientId;
     int severity;     // criticality level from 5 (least severe) to 1 (most severe)
     int arrivalOrder; // Auto-incrementing counter to break ties fairly
-    std::string cheifcomplaint; // brief description of the emergency case
+    std::string chiefComplaint; // brief description of the emergency case
 };
 
 // For Member 3: Undo Stack
