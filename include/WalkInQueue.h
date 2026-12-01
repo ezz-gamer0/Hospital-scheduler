@@ -3,7 +3,14 @@
 
 class WalkInQueue {
 private:
-    // member 3: linked-list Node, front, and rear pointers
+  
+struct Node {
+        int patientId;
+        Node* next;
+    };
+
+    Node* front;
+    Node* rear;
 
 public:
     WalkInQueue();
