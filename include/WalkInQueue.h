@@ -3,7 +3,7 @@
 
 class WalkInQueue {
 private:
-    // Your linked-list Node, front, and rear pointers
+    // member 3: linked-list Node, front, and rear pointers
 
 public:
     WalkInQueue();

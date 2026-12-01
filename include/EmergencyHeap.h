@@ -5,7 +5,7 @@
 
 class EmergencyHeap {
 private:
-    // Your raw dynamic array, capacity, size, and heapify helpers
+    // member 3: raw dynamic array, capacity, size, and heapify helpers
 
 public:
     EmergencyHeap(int initialCapacity = 16);

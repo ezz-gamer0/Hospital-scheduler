@@ -5,7 +5,7 @@
 
 class UndoStack {
 private:
-    // Your linked-list StackNode and top pointer
+    // member 3: linked-list StackNode and top pointer
 
 public:
     UndoStack();
