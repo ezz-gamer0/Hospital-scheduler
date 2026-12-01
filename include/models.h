@@ -2,22 +2,31 @@
 #define MODELS_H
 
 #include <string>
-
-using namespace std;
-
+ 
 struct Patient {
     int id; //patient ID
-    string name;
+    std::string name;
     int age;
-    string phone;
-    string NationalID; //Used string to lower the memory cost
+    std::string phone;
+    std::string NationalID; //Used string to lower the memory cost
+    std::string bloodType;
+    std::string Allergies;
 };
 
 struct Doctor {
     int id;
-    string name;
-    string specialty;
+    std::string name;
+    std::string specialty;
     bool isAvailable; //check the availability of the doctor
+    int shiftStart; //24-hour format, e.g., 900 = 09:00, 1430 = 14:30
+    int shiftEnd;   //24-hour format, e.g., 900 = 09:00, 1430 = 14:30
+    std::string roomNumber;
+};
+
+enum AppointmentStatus {
+    SCHEDULED = 0,
+    COMPLETED = 1,
+    CANCELLED = 2
 };
 
 struct Appointment {
@@ -25,13 +34,24 @@ struct Appointment {
     int patientId;
     int doctorId;
     int timeSlot; // 24-hour format, e.g., 900 = 09:00, 1430 = 14:30 (easy for BST comparison)
+    AppointmentStatus status = SCHEDULED;
 };
+
+inline std::string statusToString(AppointmentStatus s) {
+    switch (s) {
+        case SCHEDULED: return "Scheduled";
+        case COMPLETED: return "Completed";
+        case CANCELLED: return "Cancelled";
+        default:        return "Unknown";
+    }
+}
 
 // For Member 3: Emergency Min-Heap
 struct EmergencyCase {
     int patientId;
     int severity;     // criticality level from 5 (least severe) to 1 (most severe)
     int arrivalOrder; // Auto-incrementing counter to break ties fairly
+    std::string cheifcomplaint; // brief description of the emergency case
 };
 
 // For Member 3: Undo Stack
