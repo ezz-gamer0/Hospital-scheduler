@@ -1,8 +1,10 @@
 #include <iostream>
 #include "WalkInQueue.h"
+#include "UndoStack.h"
 using namespace std;
  int main() {
     WalkInQueue queue;
+    UndoStack undoStack;
 
     // Test enqueue
     queue.enqueue(1);

@@ -5,7 +5,14 @@
 
 class EmergencyHeap {
 private:
-    // member 3: raw dynamic array, capacity, size, and heapify helpers
+  EmergencyCase* heap;
+    int capacity;
+    int size;
+
+    void resize();
+    bool hasHigherPriority(const EmergencyCase& a, const EmergencyCase& b) const;
+    void heapifyUp(int index);
+    void heapifyDown(int index);
 
 public:
     EmergencyHeap(int initialCapacity = 16);
