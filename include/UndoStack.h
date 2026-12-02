@@ -5,7 +5,12 @@
 
 class UndoStack {
 private:
-    // member 3: linked-list StackNode and top pointer
+    struct StackNode {
+        Action action;
+        StackNode* next;
+    };
+
+    StackNode* top;
 
 public:
     UndoStack();
